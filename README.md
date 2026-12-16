@@ -49,10 +49,18 @@ gerekmez.
 Kurulum tamamlandığında PerformancePars uygulama menüsünde görünür.
 
 
-## GPU bölümünün çalışması için - Uygulamazsanız GPU Kısmı Çalışmaz Pasif Gözükür
+## GPU ölçümlerini kontrol etme
 
-GPU kartının “Pasif” görünmesi hata anlamına
-gelmez. Önce Sürücülerin Kurulmasu Gerekmektedir. Aşağıdaki kurulumlar GPU türüne göre yapılmalıdır.
+GPU alanı pasif görünüyorsa önce aşağıdaki salt okunur kontrolleri yapın. Birden çok GPU bulunan bilgisayarlarda her bağdaştırıcıyı ayrı değerlendirin.
+
+```bash
+uname -r
+lspci -nnk | grep -EA3 'VGA|3D|Display'
+command -v intel_gpu_top
+command -v nvidia-smi
+```
+
+`Kernel driver in use` etkin sürücüyü gösterir. Son iki komut yalnızca ilgili araç kuruluysa yol döndürür. Donanımınızla ilgisi olmayan adımları atlayın. Hata bildirirken çekirdek sürümünü, GPU modelini ve hangi grafiğin boş kaldığını belirtin.
 
 ### Intel GPU
 
