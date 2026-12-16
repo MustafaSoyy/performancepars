@@ -25,7 +25,8 @@ jobs:
           git clone --depth 1 --branch stable https://github.com/flutter/flutter.git "$HOME/flutter"
           echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
       - run: flutter pub get
-      - run: flutter analyze
+      # Stable Flutter may report informational framework deprecations; warnings and errors remain fatal.
+      - run: flutter analyze --no-fatal-infos
       - run: flutter build linux --release
       - name: Packaging script syntax
         run: |
