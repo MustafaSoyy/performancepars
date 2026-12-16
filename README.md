@@ -22,6 +22,14 @@ tek arayüzde izleyen masaüstü uygulamasıdır.
 - Sistem bilgilerini detaylı yazan sistem bilgileri bölümü
 
 
+## Bu deponun otomatik derlemesi
+
+[Başarılı paket derlemesi ve indirilebilir çıktı](https://github.com/MustafaSoyy/performancepars/actions/runs/49835522612) (Artifacts: `performancepars-debian-amd64`). ZIP içindeki `.deb` dosyası ve SHA-256 doğrulama dosyası birlikte oluşturulmuştur. GitHub oturumu gerekebilir; çıktılar saklama süresine tabidir. Fiziksel Pardus kurulumu henüz doğrulanmamıştır.
+
+```bash
+sha256sum -c ./*.deb.sha256
+```
+
 ## Son kullanıcı kurulumu
 
 > **Önemli:** Yeşil **Code** düğmesindeki “Download ZIP” seçeneğini
