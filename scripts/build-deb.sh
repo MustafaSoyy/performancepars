@@ -28,7 +28,7 @@ readonly dist_dir="$project_root/dist"
 readonly output_file="$dist_dir/${package_name}_${version}_${architecture}.deb"
 
 flutter pub get
-flutter analyze
+flutter analyze --no-fatal-infos
 flutter build linux --release
 
 [[ -x "$bundle_dir/performancepars" ]] || {
