@@ -27,8 +27,8 @@ tek arayüzde izleyen masaüstü uygulamasıdır.
 > **Önemli:** Yeşil **Code** düğmesindeki “Download ZIP” seçeneğini
 > kullanmayın. Bu dosya uygulamanın kaynak kodudur ve doğrudan kurulmaz.
 
-1. Deponun sağ tarafındaki
-   [Releases](https://github.com/techasl7585/performancepars/releases/latest)
+1. Hazır kurulum paketi için orijinal takım projesinin
+   [Sürümler](https://github.com/techasl7585/performancepars/releases/latest)
    bölümünü açın.
 2. En son sürümün **Assets** bölümündeki
    `performancepars_<sürüm>_amd64.deb` dosyasını indirin.
