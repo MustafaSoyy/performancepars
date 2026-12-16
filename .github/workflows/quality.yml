@@ -27,9 +27,27 @@ jobs:
       - run: flutter pub get
       # Stable Flutter may report informational framework deprecations; warnings and errors remain fatal.
       - run: flutter analyze --no-fatal-infos
-      - run: flutter build linux --release
       - name: Packaging script syntax
         run: |
           for script in scripts/build-deb.sh packaging/performancepars-helper packaging/performancepars-launcher packaging/postinst packaging/postrm; do
             bash -n "$script"
           done
+      - name: Build installable Debian package
+        run: bash scripts/build-deb.sh
+      - name: Validate package metadata and checksum
+        run: |
+          cd dist
+          sha256sum -c ./*.deb.sha256
+          for package in ./*.deb; do
+            test "$(dpkg-deb -f "$package" Architecture)" = amd64
+            test "$(dpkg-deb -f "$package" Package)" = performancepars
+            dpkg-deb -c "$package" > package-contents.txt
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: performancepars-debian-amd64
+          path: |
+            dist/*.deb
+            dist/*.sha256
+            dist/package-contents.txt
+          if-no-files-found: error
