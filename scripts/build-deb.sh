@@ -83,6 +83,7 @@ trap 'rm -f -- "$temporary_package"' EXIT
 dpkg-deb --root-owner-group --build "$staging_root" "$temporary_package"
 [[ "$(dpkg-deb -f "$temporary_package" Package)" == "$package_name" ]]
 [[ "$(dpkg-deb -f "$temporary_package" Architecture)" == "$architecture" ]]
+chmod 0644 "$temporary_package"
 mv -f -- "$temporary_package" "$output_file"
 (
   cd "$dist_dir"
