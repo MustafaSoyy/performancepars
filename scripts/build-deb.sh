@@ -78,8 +78,12 @@ Description: Pardus için gerçek zamanlı sistem performans merkezi
 EOF
 
 mkdir -p "$dist_dir"
-rm -f -- "$output_file" "$output_file.sha256"
-dpkg-deb --root-owner-group --build "$staging_root" "$output_file"
+temporary_package="$(mktemp "$dist_dir/.${package_name}.XXXXXX.deb")"
+trap 'rm -f -- "$temporary_package"' EXIT
+dpkg-deb --root-owner-group --build "$staging_root" "$temporary_package"
+[[ "$(dpkg-deb -f "$temporary_package" Package)" == "$package_name" ]]
+[[ "$(dpkg-deb -f "$temporary_package" Architecture)" == "$architecture" ]]
+mv -f -- "$temporary_package" "$output_file"
 (
   cd "$dist_dir"
   sha256sum "$(basename "$output_file")" >"$(basename "$output_file").sha256"
